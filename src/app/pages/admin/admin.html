@@ -1,0 +1,108 @@
+<section class="hero-section">
+  <div class="hero-content">
+    <h1>Painel Administrativo</h1>
+    <p>Gerencie seu catálogo, estoque e informações de produtos</p>
+  </div>
+</section>
+
+<div class="admin-container">
+  
+  <div class="admin-card form-card">
+    <h3>{{ isEditing ? '✏️ Editar Produto' : '📦 Adicionar Novo Produto' }}</h3>
+    
+    <div class="form-grid">
+      <div class="input-group">
+        <label>ID / SKU (Opcional)</label>
+        <input type="text" placeholder="Ex: PRD-001" [(ngModel)]="produtoAtual.id" [disabled]="isEditing">
+      </div>
+
+      <div class="input-group">
+        <label>Nome do Modelo *</label>
+        <input type="text" placeholder="Ex: Air Max 90" [(ngModel)]="produtoAtual.name">
+      </div>
+
+      <div class="input-group">
+        <label>Marca</label>
+        <input type="text" placeholder="Ex: Nike, Adidas" [(ngModel)]="produtoAtual.brand">
+      </div>
+
+      <div class="input-group">
+        <label>Gênero</label>
+        <select [(ngModel)]="produtoAtual.gender">
+          <option value="Masculino">Masculino</option>
+          <option value="Feminino">Feminino</option>
+          <option value="Unissex">Unissex</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Preço (R$) *</label>
+        <input type="number" placeholder="0.00" [(ngModel)]="produtoAtual.price">
+      </div>
+
+      <div class="input-group">
+        <label>Estoque (Qtd) *</label>
+        <input type="number" placeholder="Ex: 15" [(ngModel)]="produtoAtual.stock">
+      </div>
+
+      <div class="input-group full-width">
+        <label>URL da Foto do Tênis</label>
+        <input type="text" placeholder="https://link-da-imagem.com/foto.jpg" [(ngModel)]="produtoAtual.imageUrl">
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn-save" (click)="salvarProduto()">
+        {{ isEditing ? 'Salvar Alterações' : '+ Adicionar Produto' }}
+      </button>
+      
+      <button class="btn-cancel" *ngIf="isEditing" (click)="cancelarEdicao()">
+        Cancelar Edição
+      </button>
+    </div>
+  </div>
+
+  <div class="admin-card table-card">
+    <div class="table-responsive">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>FOTO</th>
+            <th>MODELO</th>
+            <th>MARCA</th>
+            <th>GÊNERO</th>
+            <th>ESTOQUE</th>
+            <th>PREÇO</th>
+            <th>AÇÕES</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of produtos">
+            <td class="col-id">{{ p.id }}</td>
+            <td>
+              <div class="img-preview">
+                <img *ngIf="p.imageUrl" [src]="p.imageUrl" [alt]="p.name">
+                <span *ngIf="!p.imageUrl">Sem Foto</span>
+              </div>
+            </td>
+            <td class="col-main"><strong>{{ p.name }}</strong></td>
+            <td>{{ p.brand }}</td>
+            <td>{{ p.gender }}</td>
+            <td>
+              <span class="stock-badge" [ngClass]="{'low-stock': p.stock < 5}">
+                {{ p.stock }} un.
+              </span>
+            </td>
+            <td>{{ p.price | currency:'BRL' }}</td>
+            <td class="col-actions">
+              <button class="btn-action edit" (click)="prepararEdicao(p)">Editar</button>
+              <button class="btn-action delete" (click)="excluirProduto(p.id)">Excluir</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

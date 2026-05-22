@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "@angular/build": "^21.2.10",
+    "@angular/cli": "^21.2.10",
+    "@angular/material": "^21.2.10",
+    "@angular/router": "^21.2.12"
+  },
+  "devDependencies": {
+    "angular-cli-ghpages": "^3.0.3"
+  }
+}

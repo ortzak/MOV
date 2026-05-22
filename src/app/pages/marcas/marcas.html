@@ -1,0 +1,30 @@
+<section class="hero-section">
+  <div class="hero-content">
+    <h1>{{ tituloPagina }}</h1>
+    <p>Conheça as melhores marcas de tênis</p>
+  </div>
+</section>
+
+<div class="products-section">
+
+  <div class="brands-grid">
+    <div class="brand-card" *ngFor="let marca of brands">
+      
+      <div class="brand-display">
+  <img *ngIf="getLogo(marca.name)" 
+       [src]="getLogo(marca.name)" 
+       [alt]="marca.name" 
+       class="brand-logo-img">
+  
+  <h3 *ngIf="!getLogo(marca.name)" class="brand-fallback-text">
+    {{ marca.name }}
+  </h3>
+</div>
+
+      <p class="brand-count">
+        {{ marca.count }} {{ marca.count === 1 ? 'produto' : 'produtos' }}
+      </p>
+      
+    </div>
+  </div>
+</div>

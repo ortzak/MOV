@@ -1,0 +1,99 @@
+<header class="main-header">
+  <div class="header-container">
+    
+    <nav class="nav-left">
+      <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">HOME</a>
+      <a routerLink="/masculino" routerLinkActive="active">MASCULINO</a>
+      <a routerLink="/feminino" routerLinkActive="active">FEMININO</a>
+      <a routerLink="/marcas" routerLinkActive="active">MARCAS</a>
+    </nav>
+
+    <div class="logo-center" routerLink="/">M Ö V</div>
+
+    <div class="header-right">
+
+      <ng-container *ngIf="!isLoggedIn">
+        <button class="icon-btn" title="Perfil" (click)="toggleModal()">👤</button>
+      </ng-container>
+
+      <ng-container *ngIf="isLoggedIn">
+        <div style="display: inline-flex; align-items: center; gap: 15px; margin-right: 10px;">
+          
+          <a *ngIf="userName === 'Admin'" 
+             routerLink="/admin" 
+             style="font-size: 12px; font-weight: 700; color: #111; text-decoration: none; border: 1px solid #111; padding: 5px 10px; border-radius: 4px; transition: 0.3s;"
+             onmouseover="this.style.backgroundColor='#111'; this.style.color='#fff'"
+             onmouseout="this.style.backgroundColor='transparent'; this.style.color='#111'">
+            PAINEL ADMIN
+          </a>
+
+          <span style="font-size: 13px; font-weight: 700; color: #111;">Olá, {{ userName }}</span>
+          
+          <button (click)="logout()" style="background: none; border: none; font-size: 12px; color: #d9534f; cursor: pointer; font-weight: 600; text-decoration: underline;">
+            Sair
+          </button>
+        </div>
+      </ng-container>
+
+    </div>
+  </div>
+</header>
+
+<div class="modal-overlay" *ngIf="isModalOpen" (click)="toggleModal()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    
+    <div class="modal-header">
+      <h2>{{ isLoginMode ? 'Login' : 'Cadastro' }}</h2>
+      <button class="close-btn" (click)="toggleModal()">&times;</button>
+    </div>
+
+    <div class="modal-body">
+  
+      <ng-container *ngIf="isLoginMode">
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" placeholder="seu@email.com" [(ngModel)]="user.email">
+        </div>
+
+        <div class="input-group">
+          <label>Senha</label>
+          <input type="password" placeholder="Digite sua senha" [(ngModel)]="user.password">
+        </div>
+
+        <button class="btn-entrar" (click)="login()">Entrar</button>
+
+        <div class="demo-info">
+          <p>Demo Admin: admin@mov.com (senha: 123456)</p>
+        </div>
+
+        <div class="register-link">
+          <p>Não possui cadastro? <span class="create-account" (click)="toggleMode()">Criar conta</span></p>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="!isLoginMode">
+        <div class="input-group">
+          <label>Nome Completo</label>
+          <input type="text" placeholder="Como devemos te chamar?" [(ngModel)]="newUser.nome">
+        </div>
+
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" placeholder="seu@email.com" [(ngModel)]="newUser.email">
+        </div>
+
+        <div class="input-group">
+          <label>Senha</label>
+          <input type="password" placeholder="Crie uma senha forte" [(ngModel)]="newUser.password">
+        </div>
+
+        <button class="btn-entrar" (click)="cadastrar()">Cadastrar</button>
+
+        <div class="register-link">
+          <p>Já possui conta? <span class="create-account" (click)="toggleMode()">Fazer login</span></p>
+        </div>
+      </ng-container>
+
+    </div>
+  </div>
+</div>

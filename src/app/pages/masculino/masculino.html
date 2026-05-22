@@ -1,0 +1,28 @@
+<section class="hero-section">
+  <div class="hero-content">
+    <h1>{{ tituloPagina }}</h1>
+    <p>Explore a nossa coleção exclusiva para o seu estilo</p> 
+  </div>
+</section>
+
+<div class="products-section">
+  <div class="products-grid">
+    
+    <div class="product-card" *ngFor="let product of products">
+      
+      <div class="product-image">
+        <img [src]="product.imageUrl" [alt]="product.name">
+      </div>
+
+      <div class="product-info">
+        <span class="product-brand">{{ product.brand }}</span>
+        <h3 class="product-name">{{ product.name }}</h3>
+        <p class="product-price">{{ product.price | currency:'BRL' }}</p>
+        
+        <p class="product-installments">10x de {{ (product.price / 10) | currency:'BRL' }}</p>
+      </div>
+
+    </div>
+
+  </div>
+</div>

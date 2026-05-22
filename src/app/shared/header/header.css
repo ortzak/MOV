@@ -1,0 +1,234 @@
+.main-header {
+  border-bottom: 1px solid #e8e8e8;
+  padding: 15px 0;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+}
+
+.nav-left {
+  display: flex;
+  gap: 25px;
+  flex: 1;
+}
+
+.nav-left a {
+  text-decoration: none;
+  color: #7c7c7c;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  padding-bottom: 5px;
+}
+
+.active {
+  border-bottom: 2px solid #666666;
+}
+
+.logo-center {
+  
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 8px;
+  cursor: pointer;
+  flex: 1;
+  text-align: center;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #ccc;
+  padding: 5px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  font-size: 14px;
+  padding-left: 10px;
+  width: 150px;
+}
+
+.icons-group {
+  display: flex;
+  gap: 15px;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  position: relative;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  background: #111;
+  color: #fff;
+  font-size: 10px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 2000;
+}
+
+.modal-card {
+  background: white; padding: 30px; width: 350px; border-radius: 8px;
+  display: flex; flex-direction: column; gap: 15px;
+}
+
+.modal-card input { padding: 10px; border: 1px solid #ddd; }
+.modal-card button { padding: 10px; background: #000; color: #fff; cursor: pointer; }
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; 
+}
+
+.modal-container {
+  background-color: #fff;
+  width: 100%;
+  max-width: 380px; 
+  padding: 30px; 
+  border-radius: 4px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  text-align: left; 
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.modal-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  color: #111;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: #666;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.close-btn:hover {
+  color: #000;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #111;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  box-sizing: border-box; 
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #111;
+}
+
+.btn-entrar {
+  width: 100%;
+  background-color: #111;
+  color: #fff;
+  border: none;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s;
+}
+
+.btn-entrar:hover {
+  background-color: #333;
+}
+
+.demo-info {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 11px;
+  color: #888;
+}
+
+.register-link {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #666;
+  border-top: 1px solid #eaeaea;
+  padding-top: 20px;
+}
+
+.create-account {
+  color: #111;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.create-account:hover {
+  text-decoration: underline;
+}
